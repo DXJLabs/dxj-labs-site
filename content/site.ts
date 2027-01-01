@@ -31,8 +31,7 @@ export interface FooterLink {
   to?: string;
   href?: string;
   external?: boolean;
-  badge?: string;
-  badgeTone?: "neutral" | "soon";
+  status?: string;
 }
 
 export const SITE = {
@@ -41,23 +40,19 @@ export const SITE = {
   tagline: "We find the problem first. Then we build.",
   eyebrow: "Independent product studio",
   lead: "DXJ Labs (Dropxjungler Labs) is an independent product studio building DeFi, privacy and on-chain products — from multiplayer worlds to private deal rooms.",
-  footerTagline: "Independent studio building DeFi, privacy, and on-chain products.",
-  footerCallout: "Building on-chain infrastructure & privacy products.",
-  footerCalloutCta: "Get in touch",
-  footerStatus: "Shipping on Stellar · Gno.land · Starknet",
   githubOrgUrl: "https://github.com/DXJLabs",
   githubOrgLabel: "github.com/DXJLabs",
   githubFounderUrl: "https://github.com/ntfound-dev",
   githubFounderLabel: "github.com/ntfound-dev",
   email: "dxjlabs@gmail.com",
   emailHref: "mailto:dxjlabs@gmail.com",
-  copyright: "© 2027 DXJ Labs (Dropxjungler Labs)",
+  copyright: "© 2027 DXJ Labs",
 } as const;
 
 export const FOOTER_STUDIO_LINKS: FooterLink[] = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "OfficeAI", to: "/office-ai", badge: "IN BUILD", badgeTone: "neutral" },
+  { label: "OfficeAI", to: "/office-ai", status: "in build" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -66,8 +61,8 @@ export const FOOTER_PRODUCT_LINKS: FooterLink[] = [
   { label: "Vinss", href: "https://vinss-nu.vercel.app", external: true },
   { label: "Carel", href: "https://carel-protocol.vercel.app", external: true },
   { label: "RWAI", href: "https://rwai-theta.vercel.app", external: true },
-  { label: "ChainEstate", badge: "SOON", badgeTone: "soon" },
-  { label: "AEGIS", badge: "SOON", badgeTone: "soon" },
+  { label: "ChainEstate", status: "soon" },
+  { label: "AEGIS", status: "soon" },
 ];
 
 export const FOOTER_CONNECT_LINKS: FooterLink[] = [
@@ -84,7 +79,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const SHIPPING_NETWORKS: string[] = ["Stellar", "Gno.land", "Starknet"];
 
 export const STATEMENT_TEXT =
-  "DXJ Labs (Dropxjungler Labs) is an independent product studio. We start with a concrete problem — how players share a world, how two parties settle a deal privately — and build the product around it. Growhaven, Vinss, Carel, RWAI and ChainEstate are live on public test networks.";
+  "We start with a concrete problem — how players share a world, how two parties settle a deal privately — and build the product around it. Growhaven, Vinss, Carel, RWAI and ChainEstate are live on public test networks.";
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {

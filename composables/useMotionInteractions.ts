@@ -118,13 +118,13 @@ export function useMotionInteractions(): void {
     const scanDom = (): void => {
       resetAll();
       magnets = [];
-      const btnEls = Array.from(document.querySelectorAll<HTMLElement>(".btn, .round")).filter(
-        (el) => el.classList.contains("round") || MAGNET_LABELS.has((el.textContent ?? "").trim()),
+      const btnEls = Array.from(document.querySelectorAll<HTMLElement>(".btn")).filter((el) =>
+        MAGNET_LABELS.has((el.textContent ?? "").trim()),
       );
       for (const el of btnEls) {
         let label = el.querySelector<HTMLElement>(":scope > .mag-label");
         if (!label) {
-          label = document.createElement(el.classList.contains("round") ? "div" : "span");
+          label = document.createElement("span");
           label.className = "mag-label";
           while (el.firstChild) label.appendChild(el.firstChild);
           el.appendChild(label);
@@ -310,7 +310,7 @@ export function useMotionInteractions(): void {
     const pressTarget = (e: PointerEvent): HTMLElement | null => {
       if (e.pointerType !== "touch" || !coarse.matches || reduced.matches) return null;
       const t = e.target instanceof Element ? e.target : null;
-      return t?.closest<HTMLElement>(".btn,.round,button,.product-grid .cs") ?? null;
+      return t?.closest<HTMLElement>(".btn,button,.product-grid .cs") ?? null;
     };
 
     const onPointerDown = (e: PointerEvent): void => {
@@ -330,7 +330,7 @@ export function useMotionInteractions(): void {
     const releasePress = (e: PointerEvent): void => {
       if (e.pointerType !== "touch") return;
       const t = e.target instanceof Element ? e.target : null;
-      const el = t?.closest<HTMLElement>(".btn,.round,button,.product-grid .cs");
+      const el = t?.closest<HTMLElement>(".btn,button,.product-grid .cs");
       if (!el) return;
       pressControls.get(el)?.stop();
       pressControls.set(
