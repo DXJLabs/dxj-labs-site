@@ -13,10 +13,11 @@ usePageSeo({
     <SectionsHeroSection />
     <SectionsTrustBand />
     <SectionsStatementSection />
-    <SectionsProcessSection />
     <SectionsServicesSection />
-    <SectionsOfficeAiBand />
     <SectionsProductsSection />
+    <SectionsProcessSection />
+    <SectionsOfficeAiBand />
+    <SectionsFaqSection />
     <SectionsContactCtaSection />
   </main>
 </template>

@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-03-01",
   devtools: { enabled: false },
   modules: ["@nuxt/eslint"],
-  css: ["@fontsource-variable/manrope", "~/assets/css/main.css"],
+  css: ["@fontsource-variable/manrope", "~/assets/css/main.css", "~/assets/css/frame.css"],
   typescript: {
     strict: true,
     typeCheck: false,

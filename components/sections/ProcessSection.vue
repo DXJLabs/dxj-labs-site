@@ -1,107 +1,120 @@
 <script setup lang="ts">
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion-v";
+import { motion, useReducedMotion } from "motion-v";
 import { PROCESS_STEPS } from "~/content/site";
 
+const STEP_MEDIA = [
+  { src: "/images/vinss.webp", alt: "Vinss private deal room" },
+  { src: "/images/carel.webp", alt: "Carel protocol interface" },
+  { src: "/images/growhaven.webp", alt: "Growhaven landing page" },
+] as const;
+
 const reduced = useReducedMotion();
-const stackRef = ref<HTMLElement | null>(null);
-const stacking = ref(false);
+const active = ref(0);
+const progress = ref(0);
+const paused = ref(false);
 
-const { scrollYProgress } = useScroll({
-  target: stackRef,
-  offset: ["start start", "end end"],
-});
+let frame = 0;
+let started = 0;
+const DURATION = 5200;
 
-const count = PROCESS_STEPS.length;
+const current = computed(() => PROCESS_STEPS[active.value] ?? PROCESS_STEPS[0]);
+const media = computed(() => STEP_MEDIA[active.value] ?? STEP_MEDIA[0]);
 
-/**
- * Card i scales to 0.94 and dims as the cards after it slide over.
- * Progress is split evenly across the (count - 1) hand-offs.
- */
-function useCardScale(index: number): MotionValue<number> {
-  return useTransform(scrollYProgress, (p) => {
-    if (!stacking.value || reduced.value || index === count - 1) return 1;
-    const start = index / (count - 1);
-    const t = Math.min(1, Math.max(0, (p - start) / (1 - start)));
-    return 1 - 0.06 * t;
-  });
+function select(index: number): void {
+  active.value = index;
+  progress.value = 0;
+  started = performance.now();
 }
 
-function useCardDim(index: number): MotionValue<number> {
-  return useTransform(scrollYProgress, (p) => {
-    if (!stacking.value || reduced.value || index === count - 1) return 0;
-    const start = index / (count - 1);
-    const t = Math.min(1, Math.max(0, (p - start) / (1 - start)));
-    return 0.28 * t;
-  });
+function tick(now: number): void {
+  if (!paused.value && !reduced.value) {
+    const t = Math.min(1, (now - started) / DURATION);
+    progress.value = t;
+    if (t >= 1) {
+      active.value = (active.value + 1) % PROCESS_STEPS.length;
+      progress.value = 0;
+      started = now;
+    }
+  }
+  frame = requestAnimationFrame(tick);
 }
-
-const scales = PROCESS_STEPS.map((_, i) => useCardScale(i));
-const dims = PROCESS_STEPS.map((_, i) => useCardDim(i));
 
 onMounted(() => {
-  const mq = window.matchMedia("(min-width: 1100px) and (prefers-reduced-motion: no-preference)");
-  const update = (): void => {
-    stacking.value = mq.matches;
-  };
-  update();
-  mq.addEventListener("change", update);
-  onBeforeUnmount(() => mq.removeEventListener("change", update));
+  started = performance.now();
+  if (!reduced.value) frame = requestAnimationFrame(tick);
+});
+
+onBeforeUnmount(() => {
+  if (frame) cancelAnimationFrame(frame);
+});
+
+watch(reduced, (isReduced) => {
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0;
+  progress.value = isReduced ? 1 : 0;
+  started = performance.now();
+  if (!isReduced) frame = requestAnimationFrame(tick);
 });
 </script>
 
 <template>
-  <section id="process" class="process">
-    <div class="wrap proc-head">
+  <section id="process" class="stepper-section hatch-section">
+    <div class="section-head">
       <span class="eyebrow">How we work</span>
-      <div class="row">
-        <UiWordReveal as="h2" class="t">From the problem to a product people use</UiWordReveal>
-        <span class="bar" />
-      </div>
-    </div>
-
-    <div class="wrap proc-intro">
-      <p>Every product starts with the problem, not the chain.</p>
+      <UiWordReveal as="h2" class="t">From the problem to a product people use</UiWordReveal>
       <p>
         We look for a problem people actually have, build a working version early, and put it on a
         public test network so it can be tried and checked.
       </p>
     </div>
 
-    <div ref="stackRef" class="wrap proc-cards" :class="{ stacking }">
-      <div
-        v-for="(step, index) in PROCESS_STEPS"
-        :key="step.number"
-        class="pcard-slot"
-        :style="stacking ? { top: `${112 + index * 20}px`, zIndex: index + 1 } : undefined"
-      >
-        <motion.div
-          class="pcard"
-          :style="stacking ? { scale: scales[index], '--i': index } : { '--i': index }"
+    <div class="stepper" @mouseenter="paused = true" @mouseleave="paused = false">
+      <div class="stepper-tabs" role="tablist" aria-label="How we work">
+        <button
+          v-for="(step, index) in PROCESS_STEPS"
+          :key="step.number"
+          class="step-tab"
+          :class="{ on: index === active }"
+          type="button"
+          role="tab"
+          :aria-selected="index === active"
+          @click="select(index)"
         >
-          <div class="tile">{{ step.number }}</div>
-          <div>
-            <h3>{{ step.title }}</h3>
-            <span class="sub">{{ step.subtitle }}</span>
-          </div>
-          <p>{{ step.description }}</p>
-          <ul>
-            <li v-for="bullet in step.bullets" :key="bullet">{{ bullet }}</li>
-          </ul>
-          <NuxtLink class="btn black" :to="step.ctaTo">
-            {{ step.ctaLabel }}
-          </NuxtLink>
-          <motion.span
-            v-if="stacking"
-            class="pcard-dim"
-            :style="{ opacity: dims[index] }"
-            aria-hidden="true"
-          />
-        </motion.div>
+          {{ step.title }}
+        </button>
       </div>
-    </div>
 
-    <div class="wrap" style="display: flex; justify-content: flex-end; padding-bottom: 64px">
-      <NuxtLink class="tl" to="/#products"> See our products <span class="ar">→</span> </NuxtLink>
+      <div class="stepper-list">
+        <button
+          v-for="(step, index) in PROCESS_STEPS"
+          :key="step.number"
+          class="step-item"
+          :class="{ on: index === active }"
+          type="button"
+          @click="select(index)"
+        >
+          <span class="step-kicker">{{ step.number }} · {{ step.title }}</span>
+          <span class="step-title">{{ step.subtitle }}</span>
+          <span v-if="index === active" class="step-body">
+            {{ step.description }}
+          </span>
+          <span v-if="index === active" class="step-bar" aria-hidden="true">
+            <i :style="{ transform: `scaleX(${progress})` }" />
+          </span>
+        </button>
+      </div>
+
+      <div class="stepper-media">
+        <motion.img
+          :key="media.src"
+          :src="media.src"
+          :alt="media.alt"
+          :initial="reduced ? false : { opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :transition="{ duration: 0.28 }"
+        />
+        <p>{{ current?.description }}</p>
+      </div>
     </div>
   </section>
 </template>

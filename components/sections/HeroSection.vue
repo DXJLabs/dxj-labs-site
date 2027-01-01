@@ -6,40 +6,43 @@ const reduced = useReducedMotion();
 
 const group = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.55 } },
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { type: "spring" as const, bounce: 0.25, duration: 0.8 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };
 const initial = computed(() => (reduced.value ? false : "hidden"));
 </script>
 
 <template>
-  <section class="wrap hero">
-    <div class="hero-l">
-      <div class="hero-copy">
-        <motion.div class="hero-intro" :initial="initial" animate="visible" :variants="group">
-          <motion.span class="eyebrow hero-anim" :variants="item">{{ SITE.eyebrow }}</motion.span>
+  <section class="hero-stage">
+    <div class="hero-wash" aria-hidden="true" />
+    <div class="hero-copy-center">
+      <motion.div :initial="initial" animate="visible" :variants="group">
+        <motion.div :variants="item">
+          <NuxtLink class="announce" to="/#products">
+            Five products live on public testnets
+            <span aria-hidden="true">→</span>
+          </NuxtLink>
         </motion.div>
         <UiWordReveal as="h1" variant="hero"
           >We find the <span class="hl">problem</span> first. Then we build.</UiWordReveal
         >
-        <motion.div class="hero-intro" :initial="initial" animate="visible" :variants="group">
-          <motion.p class="lead hero-anim" :variants="item">{{ SITE.lead }}</motion.p>
-          <motion.div class="hero-cta hero-anim" :variants="item">
-            <NuxtLink class="btn" to="/#products">See our products</NuxtLink>
-            <NuxtLink class="tl" to="/about"> About the studio <span class="ar">→</span> </NuxtLink>
-          </motion.div>
+        <motion.p class="lead hero-anim" :variants="item">{{ SITE.lead }}</motion.p>
+        <motion.div class="hero-cta" :variants="item">
+          <NuxtLink class="btn" to="/#products">See our products</NuxtLink>
+          <NuxtLink class="btn outline" to="/contact">Contact</NuxtLink>
         </motion.div>
-      </div>
-      <div class="hero-word" aria-hidden="true">{{ SITE.name }}</div>
+      </motion.div>
     </div>
-    <UiDxjHeroMark />
+
+    <div class="hero-frame">
+      <UiDxjHeroMark />
+    </div>
   </section>
 </template>

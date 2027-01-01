@@ -34,7 +34,7 @@ watch(reduced, (isReduced) => {
 
 <template>
   <section class="statement">
-    <div class="statement-in wrap">
+    <div class="statement-in">
       <span class="eyebrow">{{ SITE.name }}</span>
       <p id="reveal" ref="revealRef">
         <template v-for="(word, idx) in words" :key="idx">

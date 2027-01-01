@@ -76,7 +76,45 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "OfficeAI", to: "/office-ai", key: "office-ai" },
 ];
 
-export const SHIPPING_NETWORKS: string[] = ["Stellar", "Gno.land", "Starknet"];
+export const SHIPPING_NETWORKS: string[] = [
+  "Stellar",
+  "Gno.land",
+  "Starknet",
+  "Mantle",
+  "Arbitrum",
+];
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const HOME_FAQ: FaqItem[] = [
+  {
+    question: "What does DXJ Labs build?",
+    answer:
+      "DXJ Labs builds DeFi, privacy and on-chain products, from multiplayer worlds to private deal rooms.",
+  },
+  {
+    question: "Are the products live?",
+    answer:
+      "Growhaven, Vinss, Carel, RWAI and ChainEstate are live on public test networks. AEGIS is coming soon.",
+  },
+  {
+    question: "What is OfficeAI?",
+    answer:
+      "OfficeAI is our internal AI workspace, still in build. It organizes investor metrics, user feedback and grant research, and a person reviews each output before it is used.",
+  },
+  {
+    question: "How do you pick problems?",
+    answer:
+      "We start with a concrete problem, such as how players share a world or how two parties settle a deal privately, and build the product around it.",
+  },
+  {
+    question: "How can I work with you?",
+    answer: "Email dxjlabs@gmail.com with a partnership, a product question, or feedback.",
+  },
+];
 
 export const STATEMENT_TEXT =
   "We start with a concrete problem — how players share a world, how two parties settle a deal privately — and build the product around it. Growhaven, Vinss, Carel, RWAI and ChainEstate are live on public test networks.";
@@ -111,7 +149,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: "03",
-    title: "Ship & operate",
+    title: "Ship",
     subtitle: "Release, then look after it",
     description: "We ship to public test networks and keep track of what happens after launch.",
     bullets: [

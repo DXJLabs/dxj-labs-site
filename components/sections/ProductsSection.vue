@@ -22,13 +22,13 @@ const inView = { once: true, amount: 0.15, margin: "0px 0px -6% 0px" } as const;
 
 <template>
   <section id="products" class="cases">
-    <div class="wrap cases-head">
+    <div class="section-head">
       <UiWordReveal as="h2" class="t">Our products</UiWordReveal>
       <p class="cases-sub">Five products are on public test networks. AEGIS is coming soon.</p>
     </div>
 
     <motion.div
-      class="wrap product-grid"
+      class="product-grid"
       :initial="reduced ? false : 'hidden'"
       :while-in-view="reduced ? undefined : 'visible'"
       :animate="reduced ? 'visible' : undefined"

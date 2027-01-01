@@ -10,7 +10,7 @@ const pageKey = computed(() => (route.path.startsWith("/office-ai") ? "/office-a
 
 <template>
   <MotionConfig reduced-motion="user">
-    <div>
+    <div class="frame">
       <SectionsSiteHeader />
       <UiPageTransition :page-key="pageKey">
         <slot />
