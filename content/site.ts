@@ -42,6 +42,9 @@ export const SITE = {
   eyebrow: "Independent product studio",
   lead: "DXJ Labs (Dropxjungler Labs) is an independent product studio building DeFi, privacy and on-chain products — from multiplayer worlds to private deal rooms.",
   footerTagline: "Independent studio building DeFi, privacy, and on-chain products.",
+  footerCallout: "Building on-chain infrastructure & privacy products.",
+  footerCalloutCta: "Get in touch",
+  footerStatus: "Shipping on Stellar · Gno.land · Starknet",
   githubOrgUrl: "https://github.com/DXJLabs",
   githubOrgLabel: "github.com/DXJLabs",
   githubFounderUrl: "https://github.com/ntfound-dev",
@@ -54,7 +57,7 @@ export const SITE = {
 export const FOOTER_STUDIO_LINKS: FooterLink[] = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "OfficeAI", to: "/office-ai", badge: "In build", badgeTone: "neutral" },
+  { label: "OfficeAI", to: "/office-ai", badge: "IN BUILD", badgeTone: "neutral" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -63,14 +66,13 @@ export const FOOTER_PRODUCT_LINKS: FooterLink[] = [
   { label: "Vinss", href: "https://vinss-nu.vercel.app", external: true },
   { label: "Carel", href: "https://carel-protocol.vercel.app", external: true },
   { label: "RWAI", href: "https://rwai-theta.vercel.app", external: true },
-  { label: "ChainEstate", badge: "Soon", badgeTone: "soon" },
-  { label: "AEGIS", badge: "Soon", badgeTone: "soon" },
+  { label: "ChainEstate", badge: "SOON", badgeTone: "soon" },
+  { label: "AEGIS", badge: "SOON", badgeTone: "soon" },
 ];
 
 export const FOOTER_CONNECT_LINKS: FooterLink[] = [
   { label: "Email", href: SITE.emailHref },
-  { label: "GitHub (DXJ Labs)", href: SITE.githubOrgUrl, external: true },
-  { label: "GitHub (Lead Dev)", href: SITE.githubFounderUrl, external: true },
+  { label: "GitHub", href: SITE.githubOrgUrl, external: true },
 ];
 
 export const NAV_ITEMS: NavItem[] = [
