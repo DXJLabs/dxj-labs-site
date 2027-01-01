@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 660" width="660" height="660">
+  <defs>
+    <path id="r" d="M 183 320 C 188 310, 185 296, 204 282 L 316 171 C 352 135, 397 113, 469 122 L 401 56 C 380 36, 355 29, 329 29 C 302 29, 278 37, 256 57 L 184 124 C 153 153, 140 190, 145 231 C 148 264, 162 296, 183 320 Z"/>
+    <clipPath id="c" clipPathUnits="userSpaceOnUse"><use href="#r"/></clipPath>
+    <g id="rib">
+      <use href="#r" fill="#111827"/>
+      <g clip-path="url(#c)">
+        <path d="M 173 344 L 183 320 C 188 310, 185 296, 204 282 L 316 171 C 352 135, 397 113, 469 122 L 495 126" fill="none" stroke="#2563EB" stroke-width="34"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#rib" transform="rotate(0 330 330)"/>
+  <use href="#rib" transform="rotate(90 330 330)"/>
+  <use href="#rib" transform="rotate(180 330 330)"/>
+  <use href="#rib" transform="rotate(270 330 330)"/>
+</svg>
