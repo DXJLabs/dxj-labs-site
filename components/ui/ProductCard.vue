@@ -62,7 +62,7 @@ function tagClass(tone?: string): string {
             :href="product.externalUrl"
             target="_blank"
             rel="noopener"
-            :aria-label="`Visit ${product.name} site`"
+            :aria-label="`Visit site: ${product.name}`"
           >
             Visit site <span class="ar">↗</span>
           </a>

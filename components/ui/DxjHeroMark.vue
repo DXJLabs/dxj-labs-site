@@ -132,6 +132,38 @@ onMounted(() => {
     shiftY.set(y * 6);
   };
 
+  const mark = host.querySelector<SVGElement>(".hero-mark");
+  const lockDecorativeFocus = (): void => {
+    if (!mark) return;
+    if (mark.getAttribute("focusable") !== "false") mark.setAttribute("focusable", "false");
+    if (mark.getAttribute("aria-hidden") !== "true") mark.setAttribute("aria-hidden", "true");
+    if (mark.getAttribute("tabindex") !== "-1") mark.setAttribute("tabindex", "-1");
+    mark.querySelectorAll("*").forEach((node) => {
+      if (node.getAttribute("focusable") !== "false") node.setAttribute("focusable", "false");
+      if (node.getAttribute("tabindex") !== "-1") node.setAttribute("tabindex", "-1");
+    });
+  };
+  lockDecorativeFocus();
+  const focusGuard = new MutationObserver(lockDecorativeFocus);
+  if (mark) focusGuard.observe(mark, { attributes: true, subtree: true, childList: true });
+
+  const onDecorativeFocus = (event: FocusEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest(".hero-mark")) return;
+    const focusables = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => !el.closest(".hero-mark") && el.getClientRects().length > 0);
+    const afterHero = focusables.find((el) => {
+      const pos = host.compareDocumentPosition(el);
+      return Boolean(pos & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    if (target instanceof HTMLElement || target instanceof SVGElement) target.blur();
+    afterHero?.focus();
+  };
+  host.addEventListener("focusin", onDecorativeFocus);
+
   host.addEventListener("pointermove", onMove);
   host.addEventListener("pointerleave", resetTilt);
   mq.addEventListener("change", resetTilt);
@@ -139,6 +171,8 @@ onMounted(() => {
   onBeforeUnmount(() => {
     stopReducedWatch();
     lightControls.forEach((c) => c.stop());
+    focusGuard.disconnect();
+    host.removeEventListener("focusin", onDecorativeFocus);
     host.removeEventListener("pointermove", onMove);
     host.removeEventListener("pointerleave", resetTilt);
     mq.removeEventListener("change", resetTilt);
@@ -157,6 +191,7 @@ onMounted(() => {
         height="660"
         aria-hidden="true"
         focusable="false"
+        tabindex="-1"
       >
         <defs>
           <path
@@ -178,6 +213,8 @@ onMounted(() => {
         </defs>
         <motion.g
           class="dxj-tilt"
+          focusable="false"
+          tabindex="-1"
           :style="{
             rotateX: tiltX,
             rotateY: tiltY,
@@ -190,14 +227,16 @@ onMounted(() => {
             v-for="ribbon in RIBBONS"
             :key="ribbon.id"
             :class="['dxj-ribbon', `dxj-${ribbon.id}`]"
+            focusable="false"
+            tabindex="-1"
             :style="{ transformBox: 'view-box', transformOrigin: '330px 330px' }"
             :initial="reduced ? false : { x: ribbon.dx, y: ribbon.dy, rotate: -8 }"
             :animate="{ x: 0, y: 0, rotate: 0 }"
             :transition="INTRO"
           >
-            <g :transform="`rotate(${ribbon.rotate} 330 330)`">
-              <use href="#dxj-ribbon-shape" fill="#111827" />
-              <g :clip-path="ribbon.clip">
+            <g :transform="`rotate(${ribbon.rotate} 330 330)`" focusable="false" tabindex="-1">
+              <use href="#dxj-ribbon-shape" fill="#111827" focusable="false" tabindex="-1" />
+              <g :clip-path="ribbon.clip" focusable="false" tabindex="-1">
                 <path :d="RIBBON_PATH" fill="none" stroke="#2563EB" stroke-width="34" />
                 <path
                   :ref="(el) => setLightRef(el, RIBBONS.indexOf(ribbon))"

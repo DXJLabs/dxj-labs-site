@@ -6,6 +6,9 @@ const route = useRoute();
 const menuOpen = ref(false);
 const reduced = useReducedMotion();
 const hoveredNav = ref<string | null>(null);
+const menuRef = ref<HTMLElement | null>(null);
+const openBtn = ref<HTMLButtonElement | null>(null);
+const closeBtn = ref<HTMLButtonElement | null>(null);
 
 const pillKey = computed<string | null>(() => hoveredNav.value ?? (activeNav.value || null));
 const pillTransition = computed(() =>
@@ -22,12 +25,69 @@ const activeNav = computed<string>(() => {
   return "";
 });
 
+function focusableInMenu(): HTMLElement[] {
+  if (!menuRef.value) return [];
+  return Array.from(
+    menuRef.value.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+  ).filter((el) => el.getClientRects().length > 0);
+}
+
+function openMenu(): void {
+  menuOpen.value = true;
+}
+
+function closeMenu(restoreFocus = true): void {
+  menuOpen.value = false;
+  if (restoreFocus) {
+    nextTick(() => openBtn.value?.focus());
+  }
+}
+
+function onMenuKeydown(event: KeyboardEvent): void {
+  if (!menuOpen.value) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeMenu();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const items = focusableInMenu();
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  const current = document.activeElement;
+  if (event.shiftKey && current === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && current === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+}
+
 watch(
   () => route.fullPath,
   () => {
-    menuOpen.value = false;
+    if (menuOpen.value) closeMenu(false);
   },
 );
+
+watch(menuOpen, async (open) => {
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) {
+    await nextTick();
+    closeBtn.value?.focus();
+  }
+});
+
+onMounted(() => {
+  window.addEventListener("keydown", onMenuKeydown);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onMenuKeydown);
+  document.body.style.overflow = "";
+});
 </script>
 
 <template>
@@ -64,11 +124,13 @@ watch(
         <div class="hd-r">
           <NuxtLink class="btn sm" to="/contact">Contact</NuxtLink>
           <button
+            ref="openBtn"
             class="burger"
             type="button"
             aria-label="Open menu"
+            aria-controls="mobile-menu"
             :aria-expanded="menuOpen"
-            @click="menuOpen = true"
+            @click="openMenu"
           >
             <span />
           </button>
@@ -76,18 +138,29 @@ watch(
       </header>
     </div>
 
-    <div class="menu" :class="{ open: menuOpen }">
+    <div
+      id="mobile-menu"
+      ref="menuRef"
+      class="menu"
+      :class="{ open: menuOpen }"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      :aria-hidden="!menuOpen"
+      :inert="!menuOpen"
+    >
       <div class="mhd">
-        <NuxtLink class="brand" to="/" @click="menuOpen = false">
+        <NuxtLink class="brand" to="/" @click="closeMenu(false)">
           <img src="/images/dxj-mark.svg" alt="" width="28" height="28" />
           <span>{{ SITE.name }}</span>
         </NuxtLink>
         <button
+          ref="closeBtn"
           class="burger"
           type="button"
           aria-label="Close menu"
           style="display: grid"
-          @click="menuOpen = false"
+          @click="closeMenu()"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <path
@@ -100,11 +173,11 @@ watch(
         </button>
       </div>
       <nav aria-label="Mobile">
-        <NuxtLink to="/#products" @click="menuOpen = false">Products</NuxtLink>
-        <NuxtLink to="/about" @click="menuOpen = false">About</NuxtLink>
-        <NuxtLink to="/office-ai" @click="menuOpen = false">OfficeAI</NuxtLink>
-        <NuxtLink to="/contact" @click="menuOpen = false">Contact</NuxtLink>
-        <NuxtLink class="btn" to="/contact" @click="menuOpen = false"> Contact </NuxtLink>
+        <NuxtLink to="/#products" @click="closeMenu(false)">Products</NuxtLink>
+        <NuxtLink to="/about" @click="closeMenu(false)">About</NuxtLink>
+        <NuxtLink to="/office-ai" @click="closeMenu(false)">OfficeAI</NuxtLink>
+        <NuxtLink to="/contact" @click="closeMenu(false)">Contact</NuxtLink>
+        <NuxtLink class="btn" to="/contact" @click="closeMenu(false)"> Contact </NuxtLink>
       </nav>
     </div>
   </div>

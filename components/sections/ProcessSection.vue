@@ -26,6 +26,29 @@ function select(index: number): void {
   started = performance.now();
 }
 
+function onTabKey(event: KeyboardEvent, index: number): void {
+  if (
+    event.key !== "ArrowRight" &&
+    event.key !== "ArrowLeft" &&
+    event.key !== "Home" &&
+    event.key !== "End"
+  ) {
+    return;
+  }
+  event.preventDefault();
+  const last = PROCESS_STEPS.length - 1;
+  let next = index;
+  if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+  if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+  if (event.key === "Home") next = 0;
+  if (event.key === "End") next = last;
+  select(next);
+  const tabs = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>(
+    "[role='tab']",
+  );
+  tabs?.[next]?.focus();
+}
+
 function tick(now: number): void {
   if (!paused.value && !reduced.value) {
     const t = Math.min(1, (now - started) / DURATION);
@@ -72,13 +95,18 @@ watch(reduced, (isReduced) => {
       <div class="stepper-tabs" role="tablist" aria-label="How we work">
         <button
           v-for="(step, index) in PROCESS_STEPS"
+          :id="`step-tab-${index}`"
           :key="step.number"
           class="step-tab"
           :class="{ on: index === active }"
           type="button"
           role="tab"
           :aria-selected="index === active"
+          :aria-expanded="index === active"
+          aria-controls="process-panel"
+          :tabindex="index === active ? 0 : -1"
           @click="select(index)"
+          @keydown="onTabKey($event, index)"
         >
           {{ step.title }}
         </button>
@@ -87,10 +115,13 @@ watch(reduced, (isReduced) => {
       <div class="stepper-list">
         <button
           v-for="(step, index) in PROCESS_STEPS"
+          :id="`step-item-${index}`"
           :key="step.number"
           class="step-item"
           :class="{ on: index === active }"
           type="button"
+          :aria-expanded="index === active"
+          aria-controls="process-panel"
           @click="select(index)"
         >
           <span class="step-kicker">{{ step.number }} · {{ step.title }}</span>
@@ -104,7 +135,12 @@ watch(reduced, (isReduced) => {
         </button>
       </div>
 
-      <div class="stepper-media">
+      <div
+        id="process-panel"
+        class="stepper-media"
+        role="region"
+        :aria-labelledby="`step-item-${active}`"
+      >
         <motion.img
           :key="media.src"
           :src="media.src"

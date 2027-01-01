@@ -20,7 +20,7 @@ import {
 
         <div class="ft-grid">
           <div class="ft-studio">
-            <h4>Studio</h4>
+            <h2>Studio</h2>
             <ul>
               <li v-for="link in FOOTER_STUDIO_LINKS" :key="link.label">
                 <NuxtLink v-if="link.to" class="ft-item" :to="link.to">
@@ -32,7 +32,7 @@ import {
           </div>
 
           <div class="ft-connect">
-            <h4>Connect</h4>
+            <h2>Connect</h2>
             <ul>
               <li v-for="link in FOOTER_CONNECT_LINKS" :key="link.label">
                 <a
@@ -51,7 +51,7 @@ import {
           </div>
 
           <div class="ft-products">
-            <h4>Products</h4>
+            <h2>Products</h2>
             <ul>
               <li v-for="link in FOOTER_PRODUCT_LINKS" :key="link.label">
                 <a

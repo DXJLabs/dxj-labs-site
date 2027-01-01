@@ -37,7 +37,14 @@ const cells = Array.from({ length: 16 }, (_, i) => i);
         :animate="reduced ? undefined : { y: [0, -4, 0] }"
         :transition="reduced ? undefined : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }"
       >
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <svg
+          width="56"
+          height="56"
+          viewBox="0 0 56 56"
+          fill="none"
+          aria-hidden="true"
+          focusable="false"
+        >
           <rect x="12" y="24" width="32" height="22" rx="6" stroke="#2563EB" stroke-width="2" />
           <path
             d="M20 24v-6a8 8 0 0 1 16 0v6"
@@ -68,16 +75,16 @@ const cells = Array.from({ length: 16 }, (_, i) => i);
     <div v-else class="chat-stage">
       <motion.p
         class="bubble in"
-        :initial="reduced ? false : { opacity: 0, y: 8 }"
-        :while-in-view="reduced ? undefined : { opacity: 1, y: 0 }"
+        :initial="reduced ? false : { y: 8 }"
+        :while-in-view="reduced ? undefined : { y: 0 }"
         :transition="{ duration: 0.35 }"
       >
         Metrics for Growhaven
       </motion.p>
       <motion.p
         class="bubble out"
-        :initial="reduced ? false : { opacity: 0, y: 8 }"
-        :while-in-view="reduced ? undefined : { opacity: 1, y: 0 }"
+        :initial="reduced ? false : { y: 8 }"
+        :while-in-view="reduced ? undefined : { y: 0 }"
         :transition="{ duration: 0.35, delay: 0.15 }"
       >
         Ready for a person to review

@@ -333,7 +333,7 @@ function setDecision(id: string, action: string): void {
           <span class="lab">Sample — preview</span>
         </div>
 
-        <div class="tscroll">
+        <div class="tscroll" tabindex="0" role="region" aria-label="Sample work ledger">
           <table>
             <thead>
               <tr>
