@@ -21,7 +21,7 @@ import { SITE } from "~/content/site";
             </p>
           </div>
           <div class="cta-btns">
-            <NuxtLink class="btn white" to="/contact"> Contact the studio </NuxtLink>
+            <a class="btn white" :href="SITE.emailHref"> Contact the studio </a>
             <a class="tl" :href="SITE.githubOrgUrl" target="_blank" rel="noopener">
               {{ SITE.githubOrgLabel }} <span class="ar">↗</span>
             </a>

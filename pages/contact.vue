@@ -12,11 +12,10 @@ const name = ref("");
 const email = ref("");
 const topic = ref("Partnership");
 const message = ref("");
-const note = ref("Preview — the form is not connected yet. Please reach us on GitHub for now.");
+const note = ref(`Preview — the form is not connected yet. Please email ${SITE.email} for now.`);
 
 function onSubmit(): void {
-  note.value =
-    "Preview — nothing was sent. The form is not connected yet; please reach us on GitHub for now.";
+  note.value = `Preview — nothing was sent. The form is not connected yet; please email ${SITE.email} for now.`;
 }
 </script>
 
@@ -67,7 +66,7 @@ function onSubmit(): void {
         </div>
         <div>
           <div class="k">Email</div>
-          <p>{{ SITE.emailStatus }}</p>
+          <a class="tl" :href="SITE.emailHref">{{ SITE.email }}</a>
         </div>
         <div>
           <div class="k">Studio</div>

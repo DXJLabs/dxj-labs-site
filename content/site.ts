@@ -26,22 +26,52 @@ export interface TeamRole {
   summary: string;
 }
 
+export interface FooterLink {
+  label: string;
+  to?: string;
+  href?: string;
+  external?: boolean;
+  badge?: string;
+  badgeTone?: "neutral" | "soon";
+}
+
 export const SITE = {
   name: "DXJ Labs",
   fullName: "DXJ Labs (Dropxjungler Labs)",
   tagline: "We find the problem first. Then we build.",
   eyebrow: "Independent product studio",
   lead: "DXJ Labs (Dropxjungler Labs) is an independent product studio building DeFi, privacy and on-chain products — from multiplayer worlds to private deal rooms.",
-  footerTagline: "Independent product studio building DeFi, privacy and on-chain products.",
+  footerTagline: "Independent studio building DeFi, privacy, and on-chain products.",
   githubOrgUrl: "https://github.com/DXJLabs",
   githubOrgLabel: "github.com/DXJLabs",
   githubFounderUrl: "https://github.com/ntfound-dev",
   githubFounderLabel: "github.com/ntfound-dev",
-  emailStatus: "Studio email — to be confirmed",
-  footerEmailStatus: "Email — to be confirmed",
-  copyright: "© 2026 DXJ Labs (Dropxjungler Labs)",
-  officeStatus: "OfficeAI · In build",
+  email: "dxjlabs@gmail.com",
+  emailHref: "mailto:dxjlabs@gmail.com",
+  copyright: "© 2027 DXJ Labs (Dropxjungler Labs)",
 } as const;
+
+export const FOOTER_STUDIO_LINKS: FooterLink[] = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "OfficeAI", to: "/office-ai", badge: "In build", badgeTone: "neutral" },
+  { label: "Contact", to: "/contact" },
+];
+
+export const FOOTER_PRODUCT_LINKS: FooterLink[] = [
+  { label: "Growhaven", href: "https://growhaven-pi.vercel.app", external: true },
+  { label: "Vinss", href: "https://vinss-nu.vercel.app", external: true },
+  { label: "Carel", href: "https://carel-protocol.vercel.app", external: true },
+  { label: "RWAI", href: "https://rwai-theta.vercel.app", external: true },
+  { label: "ChainEstate", badge: "Soon", badgeTone: "soon" },
+  { label: "AEGIS", badge: "Soon", badgeTone: "soon" },
+];
+
+export const FOOTER_CONNECT_LINKS: FooterLink[] = [
+  { label: "Email", href: SITE.emailHref },
+  { label: "GitHub (DXJ Labs)", href: SITE.githubOrgUrl, external: true },
+  { label: "GitHub (Lead Dev)", href: SITE.githubFounderUrl, external: true },
+];
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "Products", to: "/#products", key: "products" },

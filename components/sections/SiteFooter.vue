@@ -1,95 +1,76 @@
 <script setup lang="ts">
-import { SITE } from "~/content/site";
+import {
+  FOOTER_CONNECT_LINKS,
+  FOOTER_PRODUCT_LINKS,
+  FOOTER_STUDIO_LINKS,
+  SITE,
+  type FooterLink,
+} from "~/content/site";
+
+function badgeClass(link: FooterLink): string {
+  return link.badgeTone === "soon" ? "ft-badge soon" : "ft-badge";
+}
 </script>
 
 <template>
   <footer>
-    <div class="ft-top">
-      <div class="a">
-        <span>{{ SITE.footerTagline }}</span>
-      </div>
-      <div class="b">
-        <div>
-          <NuxtLink class="ft-logo" to="/">
-            <img src="/images/dxj-mark.svg" alt="" width="48" height="48" />
-            <span>{{ SITE.name }}</span>
-          </NuxtLink>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap ft-m">
+    <div class="wrap ft-brand">
       <NuxtLink class="ft-logo" to="/">
-        <img
-          src="/images/dxj-mark.svg"
-          alt=""
-          width="40"
-          height="40"
-          style="width: 40px; height: 40px"
-        />
+        <img src="/images/dxj-mark.svg" alt="" width="48" height="48" />
         <span>{{ SITE.name }}</span>
       </NuxtLink>
-      <span>{{ SITE.footerTagline }}</span>
+      <p>{{ SITE.footerTagline }}</p>
     </div>
 
     <div class="wrap ft-cols">
       <div>
         <h4>Studio</h4>
         <ul>
-          <li><NuxtLink to="/">Home</NuxtLink></li>
-          <li><NuxtLink to="/#products">Products</NuxtLink></li>
-          <li><NuxtLink to="/about">About</NuxtLink></li>
-          <li><NuxtLink to="/office-ai">OfficeAI</NuxtLink></li>
-          <li><NuxtLink to="/contact">Contact</NuxtLink></li>
+          <li v-for="link in FOOTER_STUDIO_LINKS" :key="link.label">
+            <NuxtLink v-if="link.to" class="ft-item" :to="link.to">
+              {{ link.label }}
+              <span v-if="link.badge" :class="badgeClass(link)">{{ link.badge }}</span>
+            </NuxtLink>
+          </li>
         </ul>
       </div>
 
       <div>
         <h4>Products</h4>
         <ul>
-          <li><NuxtLink to="/products/growhaven">Growhaven</NuxtLink></li>
-          <li><NuxtLink to="/products/vinss">Vinss</NuxtLink></li>
-          <li>
-            <a href="https://growhaven-pi.vercel.app" target="_blank" rel="noopener">
-              growhaven-pi.vercel.app ↗
+          <li v-for="link in FOOTER_PRODUCT_LINKS" :key="link.label">
+            <a
+              v-if="link.href"
+              class="ft-item"
+              :href="link.href"
+              :target="link.external ? '_blank' : undefined"
+              :rel="link.external ? 'noopener' : undefined"
+            >
+              {{ link.label }} <span class="ar" aria-hidden="true">↗</span>
             </a>
-          </li>
-          <li>
-            <a href="https://vinss-nu.vercel.app" target="_blank" rel="noopener">
-              vinss-nu.vercel.app ↗
-            </a>
+            <span v-else class="ft-item">
+              {{ link.label }}
+              <span v-if="link.badge" :class="badgeClass(link)">{{ link.badge }}</span>
+            </span>
           </li>
         </ul>
       </div>
 
       <div>
-        <h4>More products</h4>
+        <h4>Connect</h4>
         <ul>
-          <li>
-            <a href="https://carel-protocol.vercel.app" target="_blank" rel="noopener"> Carel ↗ </a>
-          </li>
-          <li>
-            <a href="https://rwai-theta.vercel.app" target="_blank" rel="noopener"> RWAI ↗ </a>
-          </li>
-          <li><NuxtLink to="/#products">ChainEstate</NuxtLink></li>
-          <li>AEGIS · Soon</li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>
-            <a :href="SITE.githubOrgUrl" target="_blank" rel="noopener">
-              {{ SITE.githubOrgLabel }} ↗
+          <li v-for="link in FOOTER_CONNECT_LINKS" :key="link.label">
+            <a
+              v-if="link.href"
+              class="ft-item"
+              :href="link.href"
+              :target="link.external ? '_blank' : undefined"
+              :rel="link.external ? 'noopener' : undefined"
+            >
+              {{ link.label }}
+              <span v-if="link.external" class="ar" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li>
-            <a :href="SITE.githubFounderUrl" target="_blank" rel="noopener">
-              {{ SITE.githubFounderLabel }} ↗
-            </a>
-          </li>
-          <li>{{ SITE.footerEmailStatus }}</li>
         </ul>
       </div>
     </div>
@@ -97,7 +78,6 @@ import { SITE } from "~/content/site";
     <div class="wrap">
       <div class="ft-bot">
         <span>{{ SITE.copyright }}</span>
-        <span>{{ SITE.officeStatus }}</span>
       </div>
     </div>
   </footer>
